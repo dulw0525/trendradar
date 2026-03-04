@@ -344,6 +344,169 @@ presets:
       7: "all_day"
 
 
+  # ───────────────────────────────────────────────────────────
+  # 5️⃣ business_hours - 工作时间每小时推送
+  #
+  # 每天早上8点到下午6点，每隔1小时生成一次内容结果。
+  # 适合：企业用户、需要定期监控热点的用户
+  #
+  # 工作时间（08:00-18:00）：推送 ✓ | AI分析 ✓ | 每小时推送
+  # 非工作时间：推送 ✗ | AI分析 ✗ | 仅采集数据
+  # ───────────────────────────────────────────────────────────
+  business_hours:
+    name: "工作时间每小时推送"
+    description: "每天早上8点到下午6点，每隔1小时生成一次内容结果。"
+
+    # 默认配置 ── 非工作时间的行为
+    default:
+      collect: true                # 始终采集数据，确保数据完整性
+      analyze: false               # 非工作时间不做 AI 分析，节省 API 费用
+      ai_mode: "current"          # AI 分析当前榜单
+      push: false                  # 非工作时间不推送，避免打扰
+      report_mode: "current"      # 当前在榜的新闻
+      once:
+        analyze: true              # 每个时段只分析一次
+        push: true                 # 每个时段只推送一次
+
+    # 工作时间段定义 ── 每小时一个时间段，确保每小时都能触发
+    periods:
+      hour_08:
+        name: "08:00时段"
+        start: "08:00"
+        end: "08:59"
+        analyze: true              # 工作时间做 AI 分析
+        ai_mode: "current"        # AI 分析当前榜单
+        push: true                # 推送当前热点
+        report_mode: "current"    # 当前在榜的新闻
+        once:
+          analyze: true           # 每小时只分析一次
+          push: true              # 每小时只推送一次
+
+      hour_09:
+        name: "09:00时段"
+        start: "09:00"
+        end: "09:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_10:
+        name: "10:00时段"
+        start: "10:00"
+        end: "10:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_11:
+        name: "11:00时段"
+        start: "11:00"
+        end: "11:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_12:
+        name: "12:00时段"
+        start: "12:00"
+        end: "12:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_13:
+        name: "13:00时段"
+        start: "13:00"
+        end: "13:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_14:
+        name: "14:00时段"
+        start: "14:00"
+        end: "14:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_15:
+        name: "15:00时段"
+        start: "15:00"
+        end: "15:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_16:
+        name: "16:00时段"
+        start: "16:00"
+        end: "16:59"
+        analyze: true
+        ai_mode: "current"
+        push: true
+        report_mode: "current"
+        once:
+          analyze: true
+          push: true
+
+      hour_17:
+        name: "17:00时段"
+        start: "17:00"
+        end: "18:00"
+        analyze: true
+        ai_mode: "daily"           # 下班前做一次全天汇总分析
+        push: true
+        report_mode: "daily"       # 下班前推送当日完整汇总
+        once:
+          analyze: true
+          push: true
+
+    # 日计划 ── 工作日和周末都使用相同的工作时间安排
+    day_plans:
+      all_day:
+        periods: ["hour_08", "hour_09", "hour_10", "hour_11", "hour_12", 
+                  "hour_13", "hour_14", "hour_15", "hour_16", "hour_17"]
+
+    # 周映射 ── 每天都使用相同的日计划
+    week_map:
+      1: "all_day"                 # 周一
+      2: "all_day"                 # 周二
+      3: "all_day"                 # 周三
+      4: "all_day"                 # 周四
+      5: "all_day"                 # 周五
+      6: "all_day"                 # 周六
+      7: "all_day"                 # 周日
+
+
 # ═══════════════════════════════════════════════════════════════
 #
 # 5️⃣ 自定义模式
