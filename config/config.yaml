@@ -129,6 +129,69 @@ rss:
       url: "https://finance.yahoo.com/news/rssindex"
       enabled: false                  # 禁用
 
+    # 香港/澳门新闻源（替代微信公众号）
+    - id: "hk01-news"
+      name: "香港01新闻"
+      url: "https://www.hk01.com/rss/news.xml"
+      max_age_days: 1
+
+    - id: "mingpao-news"
+      name: "明报新闻网"
+      url: "https://news.mingpao.com/rss/pns.xml"
+      max_age_days: 1
+
+    - id: "macau-daily"
+      name: "澳门日报"
+      url: "https://www.macaodaily.com/rss"
+      max_age_days: 1
+
+    # 微信公众号订阅源（通过WeChat2RSS服务获取）
+    # 注意：微信公众号RSS需要通过第三方服务转换
+    # 可用服务：wemp.app, feeddd.org, wechat2rss.xlab.app
+    # 如无法获取，请访问 https://wechat2rss.xlab.app/ 搜索公众号获取真实RSS地址
+    
+    - id: "quanfangwei-plus"
+      name: "全方位Plus"
+      url: "https://rsshub.app/wechat/mp/quanfangwei-plus"
+      max_age_days: 1
+      enabled: false                  # 需配置真实RSS地址后启用
+
+    - id: "gangying-gangbao"
+      name: "港盈港宝"
+      url: "https://rsshub.app/wechat/mp/gangying-gangbao"
+      max_age_days: 1
+      enabled: false
+
+    - id: "gangxian-babypro"
+      name: "港险宝宝Pro"
+      url: "https://rsshub.app/wechat/mp/gangxian-babypro"
+      max_age_days: 1
+      enabled: false
+
+    - id: "hongkong-zhitongche"
+      name: "香港直通车"
+      url: "https://rsshub.app/wechat/mp/hongkong-zhitongche"
+      max_age_days: 1
+      enabled: false
+
+    - id: "hongkong-xinyimin"
+      name: "香港新移民"
+      url: "https://rsshub.app/wechat/mp/hongkong-xinyimin"
+      max_age_days: 1
+      enabled: false
+
+    - id: "aomen-ribao"
+      name: "澳门日报"
+      url: "https://rsshub.app/wechat/mp/aomen-ribao"
+      max_age_days: 1
+      enabled: false
+
+    - id: "aomen-tourism"
+      name: "澳门特区旅游局"
+      url: "https://rsshub.app/wechat/mp/aomen-tourism"
+      max_age_days: 1
+      enabled: false
+
     # 自定义源示例
     # - id: "custom-feed"
     #   name: "自定义源"
@@ -260,17 +323,17 @@ notification:
       webhook_url: ""                 # 钉钉机器人 webhook URL
 
     wework:
-      webhook_url: ""                 # 企业微信机器人 webhook URL
-      msg_type: "markdown"            # 消息类型：markdown(群机器人) | text(个人微信应用)
+      webhook_url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=66251f2d-6b60-4c62-928c-526981316e14"
+      msg_type: "markdown"
 
     telegram:
       bot_token: ""                   # Telegram Bot Token
       chat_id: ""                     # Telegram Chat ID
 
     email:
-      from: ""                        # 发件人邮箱地址
-      password: ""                    # 发件人邮箱密码或授权码
-      to: ""                          # 收件人邮箱，多个用逗号分隔
+      from: "278xinyu@163.com"        # 发件人邮箱地址
+      password: "NEVRJMkrqM6seast"    # 发件人邮箱密码或授权码
+      to: "abby_du@insbean.com,harry_wang@insbean.com"  # 收件人邮箱，多个用逗号分隔
       smtp_server: ""                 # SMTP 服务器（可选，留空自动识别）
       smtp_port: ""                   # SMTP 端口（可选，留空自动识别）
 

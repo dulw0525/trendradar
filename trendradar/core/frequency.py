@@ -304,3 +304,49 @@ def matches_word_groups(
         return True
 
     return False
+
+
+def get_matched_regions(title: str, region_groups: List[Dict]) -> List[str]:
+    """
+    获取标题匹配的所有地域组
+
+    Args:
+        title: 标题文本
+        region_groups: 地域词组列表
+
+    Returns:
+        匹配的地域名称列表
+    """
+    if not isinstance(title, str):
+        title = str(title) if title is not None else ""
+    if not title.strip():
+        return []
+
+    title_lower = title.lower()
+    matched_regions = []
+
+    for group in region_groups:
+        required_words = group.get("required", [])
+        normal_words = group.get("normal", [])
+        display_name = group.get("display_name", "")
+
+        # 必须词检查
+        if required_words:
+            all_required_present = all(
+                _word_matches(req_item, title_lower) for req_item in required_words
+            )
+            if not all_required_present:
+                continue
+
+        # 普通词检查
+        if normal_words:
+            any_normal_present = any(
+                _word_matches(normal_item, title_lower) for normal_item in normal_words
+            )
+            if not any_normal_present:
+                continue
+
+        if display_name:
+            matched_regions.append(display_name)
+
+    return matched_regions if matched_regions else ["其他"]

@@ -10,6 +10,9 @@
 from pathlib import Path
 from typing import Dict, List, Optional, Callable
 
+# 地域组列表（按优先级排序）
+REGION_GROUPS = ["中国大陆", "香港", "澳门", "其他"]
+
 
 def prepare_report_data(
     stats: List[Dict],
@@ -20,6 +23,7 @@ def prepare_report_data(
     rank_threshold: int = 3,
     matches_word_groups_func: Optional[Callable] = None,
     load_frequency_words_func: Optional[Callable] = None,
+    get_matched_regions_func: Optional[Callable] = None,
     show_new_section: bool = True,
 ) -> Dict:
     """
@@ -34,6 +38,7 @@ def prepare_report_data(
         rank_threshold: 排名阈值
         matches_word_groups_func: 词组匹配函数
         load_frequency_words_func: 加载频率词函数
+        get_matched_regions_func: 地域匹配函数
         show_new_section: 是否显示新增热点区域
 
     Returns:
@@ -101,14 +106,41 @@ def prepare_report_data(
                     )
 
     processed_stats = []
+    # 加载地域组配置
+    region_groups = None
+    if load_frequency_words_func:
+        try:
+            all_groups, _, _ = load_frequency_words_func()
+            # 筛选出地域组（中国大陆、香港、澳门、其他）
+            region_groups = [g for g in all_groups if g.get("display_name") in REGION_GROUPS]
+        except Exception:
+            region_groups = None
+
     for stat in stats:
         if stat["count"] <= 0:
             continue
 
         processed_titles = []
         for title_data in stat["titles"]:
+            title = title_data["title"]
+
+            # 获取匹配的地域
+            matched_regions = []
+            if get_matched_regions_func and region_groups:
+                try:
+                    matched_regions = get_matched_regions_func(title, region_groups)
+                except Exception:
+                    matched_regions = ["其他"]
+            else:
+                # 根据来源判断地域
+                source_name = title_data.get("source_name", "")
+                if source_name in ["Hacker News", "雅虎财经"]:
+                    matched_regions = ["其他"]
+                else:
+                    matched_regions = ["中国大陆"]
+
             processed_title = {
-                "title": title_data["title"],
+                "title": title,
                 "source_name": title_data["source_name"],
                 "time_display": title_data["time_display"],
                 "count": title_data["count"],
@@ -117,6 +149,8 @@ def prepare_report_data(
                 "url": title_data.get("url", ""),
                 "mobile_url": title_data.get("mobileUrl", ""),
                 "is_new": title_data.get("is_new", False),
+                "regions": matched_regions,  # 添加地域信息
+                "category": stat["word"],  # 添加类别信息
             }
             processed_titles.append(processed_title)
 
