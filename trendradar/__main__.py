@@ -1013,7 +1013,7 @@ class NewsAnalyzer:
         Path("output").mkdir(parents=True, exist_ok=True)
 
         results, id_to_name, failed_ids = self.data_fetcher.crawl_websites(
-            ids, self.request_interval
+            ids, self.request_interval, max_items_per_source=10
         )
 
         # 转换为 NewsData 格式并保存到存储后端

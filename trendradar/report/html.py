@@ -846,9 +846,16 @@ def render_html_content(
                             <div class="news-header">"""
 
                 # 根据 display_mode 决定显示来源还是关键词
+                # 新格式：数据源 - 资讯分类 - 资讯标题
+                source_name = title_data.get("source_name", "")
+                category = title_data.get("category", "")
+                
                 if display_mode == "keyword":
-                    # keyword 模式：显示来源
-                    stats_html += f'<span class="source-name">{html_escape(title_data["source_name"])}</span>'
+                    # keyword 模式：显示 数据源 - 资讯分类
+                    if source_name and category:
+                        stats_html += f'<span class="source-name">{html_escape(source_name)} · {html_escape(category)}</span>'
+                    elif source_name:
+                        stats_html += f'<span class="source-name">{html_escape(source_name)}</span>'
                 else:
                     # platform 模式：显示关键词
                     matched_keyword = title_data.get("matched_keyword", "")

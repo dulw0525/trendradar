@@ -118,6 +118,7 @@ class DataFetcher:
         self,
         ids_list: List[Union[str, Tuple[str, str]]],
         request_interval: int = 100,
+        max_items_per_source: int = 10,
     ) -> Tuple[Dict, Dict, List]:
         """
         爬取多个网站数据
@@ -148,7 +149,9 @@ class DataFetcher:
                     data = json.loads(response)
                     results[id_value] = {}
 
-                    for index, item in enumerate(data.get("items", []), 1):
+                    # 只取前 max_items_per_source 条数据（热度前 10）
+                    items = data.get("items", [])[:max_items_per_source]
+                    for index, item in enumerate(items, 1):
                         title = item.get("title")
                         # 跳过无效标题（None、float、空字符串）
                         if title is None or isinstance(title, float) or not str(title).strip():

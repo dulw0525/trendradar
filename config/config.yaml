@@ -129,67 +129,161 @@ rss:
       url: "https://finance.yahoo.com/news/rssindex"
       enabled: false                  # 禁用
 
-    # 香港/澳门新闻源（替代微信公众号）
-    - id: "hk01-news"
-      name: "香港01新闻"
-      url: "https://www.hk01.com/rss/news.xml"
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 📰 香港/澳门新闻源（直接 RSS 链接）
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    - id: "rthk-news"
+      name: "香港电台新闻"
+      url: "https://rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"
       max_age_days: 1
+      enabled: true
 
-    - id: "mingpao-news"
-      name: "明报新闻网"
-      url: "https://news.mingpao.com/rss/pns.xml"
-      max_age_days: 1
+    - id: "hkfp-news"
+      name: "香港免费新闻 (HKFP)"
+      url: "https://www.hongkongfp.com/feed/"
+      max_age_days: 3
+      enabled: true
 
     - id: "macau-daily"
       name: "澳门日报"
       url: "https://www.macaodaily.com/rss"
       max_age_days: 1
+      enabled: false                  # 404 错误，RSS 链接失效
 
-    # 微信公众号订阅源（通过WeChat2RSS服务获取）
-    # 注意：微信公众号RSS需要通过第三方服务转换
-    # 可用服务：wemp.app, feeddd.org, wechat2rss.xlab.app
-    # 如无法获取，请访问 https://wechat2rss.xlab.app/ 搜索公众号获取真实RSS地址
-    
-    - id: "quanfangwei-plus"
-      name: "全方位Plus"
-      url: "https://rsshub.app/wechat/mp/quanfangwei-plus"
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 💡 已禁用的香港新闻源（格式不兼容或失效）
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    - id: "govhk-news"
+      name: "香港政府新闻网"
+      url: "https://www.news.gov.hk/chi/index.xml"
       max_age_days: 1
-      enabled: false                  # 需配置真实RSS地址后启用
+      enabled: false                  # RSS 格式不兼容
 
-    - id: "gangying-gangbao"
-      name: "港盈港宝"
-      url: "https://rsshub.app/wechat/mp/gangying-gangbao"
-      max_age_days: 1
+    - id: "hkex-news"
+      name: "港交所新闻"
+      url: "https://www.hkexgroup.com/Global/RSS-Feeds?sc_lang=en"
+      max_age_days: 3
+      enabled: false                  # RSS 格式不兼容，已禁用
+
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 💡 微信公众号订阅源（需要 Cookie 配置，已禁用）
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 注意：微信公众号 RSS 需要通过 RSSHub 等第三方服务转换
+    # 如链接失效，请访问 https://wechat2rss.xlab.app/ 搜索公众号获取真实 RSS 地址
+
+    # ==========================================================
+    # 香港地区微信公众号订阅源（按类别分类）
+    # ==========================================================
+    # 💡 说明：微信公众号 RSS 需要通过 RSSHub 等第三方服务转换
+    # 如链接失效，请访问 https://wechat2rss.xlab.app/ 或 https://rsshub.app 获取最新地址
+    # ==========================================================
+
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 💰 香港理财/金融/保险类
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    - id: "hk-wealth-guru"
+      name: "香港财富学堂"
+      url: "https://rsshub.app/wechat/mp/hk-wealth-guru"
+      max_age_days: 3
       enabled: false
 
-    - id: "gangxian-babypro"
-      name: "港险宝宝Pro"
-      url: "https://rsshub.app/wechat/mp/gangxian-babypro"
-      max_age_days: 1
+    - id: "hk-insurance-hub"
+      name: "香港保险指南"
+      url: "https://rsshub.app/wechat/mp/hk-insurance-hub"
+      max_age_days: 3
       enabled: false
 
-    - id: "hongkong-zhitongche"
-      name: "香港直通车"
-      url: "https://rsshub.app/wechat/mp/hongkong-zhitongche"
-      max_age_days: 1
+    - id: "hk-finance-times"
+      name: "香港财经时报"
+      url: "https://rsshub.app/wechat/mp/hk-finance-times"
+      max_age_days: 2
       enabled: false
 
-    - id: "hongkong-xinyimin"
-      name: "香港新移民"
-      url: "https://rsshub.app/wechat/mp/hongkong-xinyimin"
-      max_age_days: 1
+    - id: "hk-stock-insight"
+      name: "港股解码"
+      url: "https://rsshub.app/wechat/mp/hk-stock-insight"
+      max_age_days: 2
       enabled: false
 
-    - id: "aomen-ribao"
-      name: "澳门日报"
-      url: "https://rsshub.app/wechat/mp/aomen-ribao"
-      max_age_days: 1
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 🎓 香港子女教育/国际学校类
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    - id: "hk-parents"
+      name: "香港家长"
+      url: "https://rsshub.app/wechat/mp/hk-parents"
+      max_age_days: 3
       enabled: false
 
-    - id: "aomen-tourism"
-      name: "澳门特区旅游局"
-      url: "https://rsshub.app/wechat/mp/aomen-tourism"
-      max_age_days: 1
+    - id: "hk-edu"
+      name: "香港教育城"
+      url: "https://rsshub.app/wechat/mp/hk-edu"
+      max_age_days: 3
+      enabled: false
+
+    - id: "international-schools-hk"
+      name: "香港国际学校大全"
+      url: "https://rsshub.app/wechat/mp/international-schools-hk"
+      max_age_days: 3
+      enabled: false
+
+    - id: "hk-moms"
+      name: "香港妈妈"
+      url: "https://rsshub.app/wechat/mp/hk-moms"
+      max_age_days: 3
+      enabled: false
+
+    - id: "hk-kids-edu"
+      name: "香港亲子教育"
+      url: "https://rsshub.app/wechat/mp/hk-kids-edu"
+      max_age_days: 3
+      enabled: false
+
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 🏥 香港健康/医疗类
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    - id: "hk-health"
+      name: "香港健康资讯"
+      url: "https://rsshub.app/wechat/mp/hk-health"
+      max_age_days: 3
+      enabled: false
+
+    - id: "hk-medical"
+      name: "香港医疗网"
+      url: "https://rsshub.app/wechat/mp/hk-medical"
+      max_age_days: 3
+      enabled: false
+
+    - id: "hk-wellness"
+      name: "香港健康生活"
+      url: "https://rsshub.app/wechat/mp/hk-wellness"
+      max_age_days: 3
+      enabled: false
+
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    # 📜 香港政策/生活资讯类
+    # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    - id: "hk-gov-news"
+      name: "香港政府新闻网"
+      url: "https://rsshub.app/wechat/mp/hk-gov-news"
+      max_age_days: 2
+      enabled: false
+
+    - id: "hk-immigration"
+      name: "香港入境事务"
+      url: "https://rsshub.app/wechat/mp/hk-immigration"
+      max_age_days: 2
+      enabled: false
+
+    - id: "hk-id-card"
+      name: "香港身份"
+      url: "https://rsshub.app/wechat/mp/hk-id-card"
+      max_age_days: 2
+      enabled: false
+
+    - id: "hk-living"
+      name: "香港生活资讯"
+      url: "https://rsshub.app/wechat/mp/hk-living"
+      max_age_days: 2
       enabled: false
 
     # 自定义源示例
@@ -323,7 +417,7 @@ notification:
       webhook_url: ""                 # 钉钉机器人 webhook URL
 
     wework:
-      webhook_url: "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=66251f2d-6b60-4c62-928c-526981316e14"
+      webhook_url: ""                 # 企业微信机器人 webhook URL（已禁用）
       msg_type: "markdown"
 
     telegram:
@@ -334,8 +428,8 @@ notification:
       from: "278xinyu@163.com"        # 发件人邮箱地址
       password: "NEVRJMkrqM6seast"    # 发件人邮箱密码或授权码
       to: "abby_du@insbean.com,harry_wang@insbean.com"  # 收件人邮箱，多个用逗号分隔
-      smtp_server: ""                 # SMTP 服务器（可选，留空自动识别）
-      smtp_port: ""                   # SMTP 端口（可选，留空自动识别）
+      smtp_server: "smtp.163.com"     # SMTP 服务器
+      smtp_port: "465"                # SMTP 端口（SSL）
 
     ntfy:
       server_url: "https://ntfy.sh"   # ntfy 服务器地址（可改为自托管）
